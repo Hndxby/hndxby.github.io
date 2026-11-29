@@ -135,6 +135,21 @@
   .cond .c{font-size:12.5px;color:var(--sub);background:#f5f6f8;border-radius:8px;padding:7px 12px}
   .cond .c b{color:var(--text)}
   .cond .c.hot{color:var(--orange)}
+  .cond .c.cap{background:var(--orange-l);color:var(--orange);font-weight:700}
+  .cond .c.cap b{color:var(--orange)}
+
+  /* 续约场景卡：档位说明与5G新合约礼包 */
+  .tier.scn .p{white-space:normal}
+  .gift{display:flex;gap:8px;align-items:flex-start;border-left:3px solid var(--primary);background:var(--primary-l);border-radius:0 10px 10px 0;padding:9px 12px;min-width:0}
+  .gift .gi{font-size:13px;flex:none;line-height:1.5}
+  .gift .gt{font-size:12.5px;line-height:1.6;word-break:break-word;color:var(--primary-d)}
+  .gift .gd{font-size:10.5px;color:var(--sub);margin-top:3px}
+  .gift.red{background:var(--red-l);border-left-color:var(--red)}
+  .gift.red .gt{color:var(--red);font-weight:600}
+  .who.red{color:var(--red)}
+
+  /* 特别提醒面板 */
+  .warn-note{background:var(--red-l);border:1px solid rgba(211,47,47,.22);border-radius:var(--radius);padding:14px 18px;margin:20px 0 0;font-size:13px;line-height:1.75;color:var(--red);font-weight:600}
 
   .ref{font-size:11px;color:#8a94a0;line-height:1.5;border-top:1px dashed var(--div);padding-top:12px;word-break:break-word}
   .ref b{color:#76808c;font-weight:600}
@@ -236,6 +251,7 @@
       <div class="grid" id="grid"></div>
 
       <div class="fee-note" id="feeNote" hidden></div>
+      <div class="warn-note" id="warnNote" hidden></div>
 
       <section class="notes">
         <h2>术语与口径说明</h2>
@@ -255,7 +271,12 @@
           <li><b>月费 / 提速包：</b>部分合约需每月加收的费用（如20元随翼选包、提速包）；无加收的显示「无月费」。</li>
           <li><b>智家合约：</b>智慧家庭终端合约；月返还与月实缴以79档为例测算，其他档位按套餐档次套算，第36个月返还额略有不同。</li>
           <li><b>适用人群（红字说明）：</b>摘自原表「说明」列标红部分，标示对应销售品的适用用户范围。</li>
-          <li><b>身份分组：</b>新入网用户 / 新老融合套餐用户 / 在网6个月及以上融合老用户 / 智家合约用户 / 单宽用户。</li>
+          <li><b>身份分组：</b>新入网用户 / 新老融合套餐用户 / 单续手机 / 三送 / 智家合约用户 / 单宽用户。</li>
+          <li><b>合约到期续约（平迁）（同步自受理页）：</b>原终端合约到期后，续约办理同档套餐并重签 36 个月合约；档位含 169 / 199 / 239 / 299 / 399 与 199+20、239+10 两档提速包口径，终端二选一（手机 / 智慧终端）。</li>
+          <li><b>单续手机（同步自受理页）：</b>只办理手机终端合约（不含 FTTR 与云电视），即原表「单手机」口径；卡片按受理口径展示手机额度、近三月消费门槛与 5G 新合约礼包名。</li>
+          <li><b>三送（同步自受理页）：</b>手机 + FTTR 主从光猫 + 云电视，对应随翼选30（10 元云电视基础版 + 20 元 FTTR，或 20 元 FTTR + 10 元云电视）。</li>
+          <li><b>近三月消费不得高于：</b>受理时校验用户近三个月消费上限，超过该值的用户不能按此场景办理。</li>
+          <li><b>5G新合约礼包：</b>受理系统内对应的礼包名称，名称后的日期为礼包生效口径；标红礼包涉及新 219 / 249 档的 20 元 / 10 元 2000M 提速包，即使自行退订，月费照常收取。</li>
           <li><b>单宽用户：</b>仅办理单宽带（不与手机融合）的用户；资费按「主套餐带宽 × 可选包」执行，费用以卡片「套餐档次」为准（如 360/年 即 360 元包年包）。</li>
           <li><b>销售品ID / 方案编号：</b>受理时用于与后台系统核对，见各卡片底部备查信息。</li>
           <li><b>内容来源：</b>本页为个人收集、整理的资料，如与官方内容不符，请以官方为准。</li>
@@ -266,8 +287,11 @@
 </div>
 
 <script>
-/* ============ 数据（逐行核对自五张原始政策表：新入网用户 / 新老融合套餐用户 / 在网6个月及以上融合老用户 / 智家合约用户 / 单宽资费标准） ============ */
+/* ============ 数据（逐行核对自原始政策表：新入网用户 / 新老融合套餐用户 / 智家合约用户 / 单宽资费标准 + 受理页同步的平迁、单续手机、三送场景表） ============ */
 /* 「说明」列仅保留标红文字；全预存＝终端优惠额度，部分预存＝50%，免预存＝0 */
+/* 预存话费三选一（新增续约场景引用） */
+const PRE = q => [{k:"全预存",v:q},{k:"部分预存",v:q/2},{k:"免预存",v:0}];
+
 const REF_N1 = "1、融合36期720终端5G新合约（随翼选）（ID 9315967）；2、融合36期720智慧终端20元5G新合约（随翼选）（ID 9315971）；方案编号 26HN100375";
 const REF_N2 = "1、单产品139档36期终端5G新合约（区域版）（ID 9315965）；2、单产品139档36期智慧终端5G新合约（区域版）（ID 9315975）；方案编号 26HN100380";
 const REF_G1 = "1、融合36期终端5G新合约（ID 9315960）；2、融合36期智慧终端5G新合约（ID 9315973）；方案编号 26HN100379";
@@ -365,64 +389,96 @@ const SECTIONS = [
         ref:REF_G3}
     ]
   },
+  
   {
-    id:"plan-old", group:"term", icon:"⏳", title:"在网6个月及以上融合老用户",
-    sub:"139-399档 · （平）销售品 · 预存三选一",
-    desc:"在网6个月及以上融合老用户适用；含存量融合合约、（平）系列与提速包口径销售品。全预存＝终端优惠额度，部分预存＝50%，免预存＝0；档位中大字为月实缴费用、小字为月返还。",
+    id:"renew-flat", group:"term", icon:"🔄", title:"合约到期续约（平迁）",
+    sub:"36期 · 存量用户 · 终端二选一",
+    desc:"合约到期的存量融合套餐用户，续约办理同档套餐并重签36个月合约；终端二选一（手机 / 智慧终端）。终端补贴额度＝全预存金额，部分预存为补贴额度的50%，免预存为0元。",
     fit:"old",
     rows:[
-      {fit:"old", term:"36期", who:"现139档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1080", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:1080,
-        tiers:[{mode:"全预存",pre:1080,pay:109,back:"月返30"},{mode:"部分预存",pre:540,pay:124,back:"月返15"},{mode:"免预存",pre:0,pay:139,back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", who:"现169档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1440", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:1440,
-        tiers:[{mode:"全预存",pre:1440,pay:129,back:"月返40"},{mode:"部分预存",pre:720,pay:149,back:"月返20"},{mode:"免预存",pre:0,pay:169,back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", who:"现199档或219档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1800 · 实缴按199/219档顺序对应", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:1800,
-        tiers:[{mode:"全预存",pre:1800,pay:"149/169",back:"月返50"},{mode:"部分预存",pre:900,pay:"174/194",back:"月返25"},{mode:"免预存",pre:0,pay:"199/219",back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", who:"现239档或249档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥2160 · 实缴按239/249档顺序对应", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:2160,
-        tiers:[{mode:"全预存",pre:2160,pay:"179/189",back:"月返60"},{mode:"部分预存",pre:1080,pay:"209/219",back:"月返30"},{mode:"免预存",pre:0,pay:"239/249",back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", who:"现299档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥2700", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:2700,
-        tiers:[{mode:"全预存",pre:2700,pay:224,back:"月返75"},{mode:"部分预存",pre:1350,pay:261.5,back:"月返37.5"},{mode:"免预存",pre:0,pay:299,back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", who:"现399档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥3600", note:"适用于合约到期续约升一档、无约加约升两档用户",
-        quota:3600,
-        tiers:[{mode:"全预存",pre:3600,pay:299,back:"月返100"},{mode:"部分预存",pre:1800,pay:349,back:"月返50"},{mode:"免预存",pre:0,pay:399,back:"月返0"}],
-        ref:REF_O1},
-      {fit:"old", term:"36期", tag:"平", who:"现169档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1080", note:"适用于合约到期续约（平迁）、无约加约升一档用户",
-        quota:1080,
-        tiers:[{mode:"全预存",pre:1080,pay:139,back:"月返30"},{mode:"部分预存",pre:540,pay:154,back:"月返15"},{mode:"免预存",pre:0,pay:169,back:"月返0"}],
-        ref:REF_O2},
-      {fit:"old", term:"36期", tag:"平", who:"现199档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1440", note:"适用于合约到期续约（平迁）、无约加约升一档用户",
-        quota:1440,
-        tiers:[{mode:"全预存",pre:1440,pay:159,back:"月返40"},{mode:"部分预存",pre:720,pay:179,back:"月返20"},{mode:"免预存",pre:0,pay:199,back:"月返0"}],
-        ref:REF_O2},
-      {fit:"old", term:"36期", tag:"平", who:"现239档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥1800", note:"适用于合约到期续约（平迁）、无约加约升一档用户",
-        quota:1800,
-        tiers:[{mode:"全预存",pre:1800,pay:189,back:"月返50"},{mode:"部分预存",pre:900,pay:214,back:"月返25"},{mode:"免预存",pre:0,pay:239,back:"月返0"}],
-        ref:REF_O2},
-      {fit:"old", term:"36期", tag:"平", who:"现299档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥2160", note:"适用于合约到期续约（平迁）、无约加约升一档用户",
-        quota:2160,
-        tiers:[{mode:"全预存",pre:2160,pay:239,back:"月返60"},{mode:"部分预存",pre:1080,pay:269,back:"月返30"},{mode:"免预存",pre:0,pay:299,back:"月返0"}],
-        ref:REF_O2},
-      {fit:"old", term:"36期", tag:"平", who:"现399档融合套餐用户（在网≥6个月）", whoSub:"无月费 · 终端优惠额度 ¥2700", note:"适用于合约到期续约（平迁）、无约加约升一档用户",
-        quota:2700,
-        tiers:[{mode:"全预存",pre:2700,pay:324,back:"月返75"},{mode:"部分预存",pre:1350,pay:361.5,back:"月返37.5"},{mode:"免预存",pre:0,pay:399,back:"月返0"}],
-        ref:REF_O2},
-      {fit:"old", term:"36期", tag:"平", who:"199+20档融合套餐用户（提速包口径）", whoSub:"含 20 元/月提速包 · 终端优惠额度 ¥1080", note:"适用于原219档合约到期续约（平迁）用户",
-        quota:1080, fee:20, feeLabel:"提速包",
-        tiers:[{mode:"全预存",pre:1080,pay:189,back:"月返30"},{mode:"部分预存",pre:540,pay:204,back:"月返15"},{mode:"免预存",pre:0,pay:219,back:"月返0"}],
-        ref:REF_O3a},
-      {fit:"old", term:"36期", tag:"平", who:"239+10档融合套餐用户（提速包口径）", whoSub:"含 10 元/月提速包 · 终端优惠额度 ¥1440", note:"适用于原249档合约到期续约（平迁）用户",
-        quota:1440, fee:10, feeLabel:"提速包",
-        tiers:[{mode:"全预存",pre:1440,pay:209,back:"月返40"},{mode:"部分预存",pre:720,pay:229,back:"月返20"},{mode:"免预存",pre:0,pay:249,back:"月返0"}],
-        ref:REF_O3b}
+      {fit:"old", term:"36期", tag:"平", who:"现169档融合套餐用户（合约到期平迁续约）", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(1080), tiers:[{plan:"169", discount:1080}], ref:"1、存量融合36期终端5G新合约（平）（ID 9100842）；2、存量融合36期智慧终端5G新合约（平）（ID 9018873，暂未上线）；方案编号 26HN100385"},
+      {fit:"old", term:"36期", tag:"平", who:"现199档融合套餐用户（合约到期平迁续约）", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(1440), tiers:[{plan:"199", discount:1440}], ref:"1、存量融合36期终端5G新合约（平）（ID 9100842）；2、存量融合36期智慧终端5G新合约（平）（ID 9018873，暂未上线）；方案编号 26HN100385"},
+      {fit:"old", term:"36期", tag:"平", who:"现239档融合套餐用户（合约到期平迁续约）", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(1800), tiers:[{plan:"239", discount:1800}], ref:"1、存量融合36期终端5G新合约（平）（ID 9100842）；2、存量融合36期智慧终端5G新合约（平）（ID 9018873，暂未上线）；方案编号 26HN100385"},
+      {fit:"old", term:"36期", tag:"平", who:"现299档融合套餐用户（合约到期平迁续约）", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(2160), tiers:[{plan:"299", discount:2160}], ref:"1、存量融合36期终端5G新合约（平）（ID 9100842）；2、存量融合36期智慧终端5G新合约（平）（ID 9018873，暂未上线）；方案编号 26HN100385"},
+      {fit:"old", term:"36期", tag:"平", who:"现399档融合套餐用户（合约到期平迁续约）", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(2700), tiers:[{plan:"399", discount:2700}], ref:"1、存量融合36期终端5G新合约（平）（ID 9100842）；2、存量融合36期智慧终端5G新合约（平）（ID 9018873，暂未上线）；方案编号 26HN100385"},
+      {fit:"old", term:"36期", tag:"平", who:"现199+20档融合套餐用户（合约到期平迁续约）", whoSub:"对应「存量219档」销售品口径", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(1080), tiers:[{plan:"199+20", discount:1080}], ref:"1、存量219档融合36期终端5G新合约（平）（ID 9315966）；2、202610-存量219档融合36期智慧终端5G新合约（平）（ID 9315972，暂未上线）；方案编号 26HN100377"},
+      {fit:"old", term:"36期", tag:"平", who:"现239+10档融合套餐用户（合约到期平迁续约）", whoSub:"对应「存量249档」销售品口径", dLabel:"补贴", flat:true,
+        prepayOpts:PRE(1440), tiers:[{plan:"239+10", discount:1440}], ref:"1、存量249档融合36期终端5G新合约（平）（ID 9315963）；2、202610-存量249档融合36期智慧终端5G新合约（平）（ID 9315974，暂未上线）；方案编号 26HN100376"}
+    ]
+  },
+  {
+    id:"renew-phone", group:"term", icon:"📲", title:"单续手机 · 续约升档",
+    sub:"6 个场景 · 含近三月消费门槛",
+    desc:"存量融合用户办理手机终端合约（不含 FTTR 与云电视）的 6 个受理场景，按《存量融合续约重点场景策略及对应系统礼包》录入；每档需校验近三月消费上限，礼包名与受理系统一致，具体可受理路径以系统可选场景为准。",
+    fit:"old",
+    warn:"特别提醒：标红 3 个礼包（单续手机 249、三送 219、三送 249）对应新 219 / 249 档，涉及 20 元 / 10 元 2000M 提速包，即使自行退订，月费照常收取。",
+    rows:[
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至139（单手机）", whoSub:"升档路径：59 / 79 融合升 139",
+       cap:119, dLabel:"手机额度", prepayOpts:PRE(1080), tiers:[{plan:"139", discount:1080}],
+       gift:"（礼）存量139礼包：无约升2档至139融+手机合约1080", giftDate:"2026-11-05", ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"},
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至169（单手机）", whoSub:"升档路径：79 / 99 融合升 169",
+       cap:139, dLabel:"手机额度", prepayOpts:PRE(1440), tiers:[{plan:"169", discount:1440}],
+       gift:"（礼）存量169礼包：升2档/续约升1档至169融+手机合约1440", giftDate:"2026-11-05", ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"},
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至199（单手机）", whoSub:"升档路径：99 / 129 融合升 199",
+       cap:159, dLabel:"手机额度", prepayOpts:PRE(1800), tiers:[{plan:"199", discount:1800}],
+       gift:"（礼）存量199礼包：升2档/续约升1档至199融+手机合约1800", giftDate:"2026-11-05", ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"},
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至249（单手机）", whoSub:"升档路径：199 融合升 249（239+10）",
+       cap:199, dLabel:"手机额度", prepayOpts:PRE(2160), tiers:[{plan:"249", discount:2160, note:"239+10"}],
+       gift:"（礼）存量249礼包：升2档/续约升1档至239融+10元2000M提速包+手机合约2160", giftDate:"2026-11-05", giftRed:true, ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"},
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至299（单手机）", whoSub:"升档路径：219 融合升 299",
+       cap:234, dLabel:"手机额度", prepayOpts:PRE(2700), tiers:[{plan:"299", discount:2700}],
+       gift:"（礼）存量299/399礼包：升2档/续约升1档至299/399融+手机合约2700/3600", giftDate:"2026-11-05", giftShare:"与 399 档共用", ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"},
+      {fit:"old", term:"36期", tag:"单续手机", who:"融合无约升两档至399（单手机）", whoSub:"升档路径：299 融合升 399",
+       cap:309, dLabel:"手机额度", prepayOpts:PRE(3600), tiers:[{plan:"399", discount:3600}],
+       gift:"（礼）存量299/399礼包：升2档/续约升1档至299/399融+手机合约2700/3600", giftDate:"2026-11-05", giftShare:"与 299 档共用", ref:"1、202610-存量融合36期终端5G新合约（ID 9315964）；2、202610-存量融合36期智慧终端5G新合约（ID 9315970，暂未上线）；方案编号 26HN100378"}
+    ]
+  },
+  {
+    id:"renew-tri", group:"term", icon:"🎁", title:"三送（手机+FTTR+云电视）",
+    sub:"11 个场景 · 5 个礼包",
+    desc:"手机 + FTTR 主从光猫 + 云电视（随翼选30）的 11 个受理场景，按 5 个 5G 新合约礼包归集；同档多个场景共用同一礼包，近三月消费门槛与手机额度按场景分别校验。",
+    fit:"old",
+    warn:"特别提醒：标红 3 个礼包（单续手机 249、三送 219、三送 249）对应新 219 / 249 档，涉及 20 元 / 10 元 2000M 提速包，即使自行退订，月费照常收取。",
+    rows:[
+      {fit:"old", term:"36期", tag:"三送", who:"融合无约升两档至169（三送）", whoSub:"升档路径：79 / 99 融合升 169",
+       cap:149, dLabel:"手机额度", prepayOpts:PRE(1080), tiers:[{plan:"169", discount:1080}],
+       gift:"（礼）存量169礼包：升2档/续约升1档至169融+随翼选30（10云电视基础版+20FTTR）+手机合约1080", giftDate:"2026-10-30", giftShare:"169 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"129 融合到期升一档至169（三送）", whoSub:"升档路径：129 融合升 169",
+       cap:149, dLabel:"手机额度", prepayOpts:PRE(1080), tiers:[{plan:"169", discount:1080}],
+       gift:"（礼）存量169礼包：升2档/续约升1档至169融+随翼选30（10云电视基础版+20FTTR）+手机合约1080", giftDate:"2026-10-30", giftShare:"169 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"融合无约升两档至199（三送）", whoSub:"升档路径：99 / 129 融合升 199",
+       cap:169, dLabel:"手机额度", prepayOpts:PRE(1440), tiers:[{plan:"199", discount:1440}],
+       gift:"（礼）存量199礼包：升2档/续约升1档至199融+随翼选30（20元FTTR+10元云电视基础版）+手机合约1440", giftDate:"2026-10-30", giftShare:"199 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"169 融合分期到期升 199（三送）", whoSub:"升档路径：169 融合到期升 199",
+       cap:169, dLabel:"手机额度", prepayOpts:PRE(1440), tiers:[{plan:"199", discount:1440}],
+       gift:"（礼）存量199礼包：升2档/续约升1档至199融+随翼选30（20元FTTR+10元云电视基础版）+手机合约1440", giftDate:"2026-10-30", giftShare:"199 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"169 融合无约升新219【199+20】（三送）", whoSub:"升档路径：169 融合无约升新 219（199+20）", hlRed:true,
+       cap:189, dLabel:"手机额度", prepayOpts:PRE(1440), tiers:[{plan:"199+20", discount:1440}],
+       gift:"（礼）存量219礼包：升2档/续约升1档至219融+随翼选30（FTTR+10元电视基础版）+手机合约1440", giftDate:"2026-11-05", giftRed:true, giftShare:"219 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"199 融合分期到期升新219【199+20】（三送）", whoSub:"升档路径：199 融合到期升新 219（199+20）", hlRed:true,
+       cap:189, dLabel:"手机额度", prepayOpts:PRE(1440), tiers:[{plan:"199+20", discount:1440}],
+       gift:"（礼）存量219礼包：升2档/续约升1档至219融+随翼选30（FTTR+10元电视基础版）+手机合约1440", giftDate:"2026-11-05", giftRed:true, giftShare:"219 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"融合无约升两档至249（三送）", whoSub:"升档路径：199 融合升 249（239+10）",
+       cap:199, dLabel:"手机额度", prepayOpts:PRE(2160), tiers:[{plan:"249", discount:2160, note:"239+10"}],
+       gift:"（礼）存量249礼包：无约升两档或续约升1档至249档+随翼选30（FTTR+电视基础版）+10元提速2000M宽带+手机合约2160", giftDate:"2026-10-30", giftRed:true, giftShare:"249 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"199 融合分期到期升 249（三送）", whoSub:"升档路径：199 融合分期到期升 249（239+10）",
+       cap:199, dLabel:"手机额度", prepayOpts:PRE(2160), tiers:[{plan:"249", discount:2160, note:"239+10"}],
+       gift:"（礼）存量249礼包：无约升两档或续约升1档至249档+随翼选30（FTTR+电视基础版）+10元提速2000M宽带+手机合约2160", giftDate:"2026-10-30", giftRed:true, giftShare:"249 档另一场景共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"239 融合分期到期升一档至299（三送）", whoSub:"升档路径：239 融合分期到期升一档至 299",
+       cap:249, dLabel:"手机额度", prepayOpts:PRE(2160), tiers:[{plan:"299", discount:2160}],
+       gift:"（礼）存量299/399礼包：老融升两档或续约升1档至299及以上+随翼选30（FTTR+云电视基础版）+手机合约2700/3600", giftDate:"2026-10-30", giftShare:"299 / 399 档共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"升两档至299（三送）", whoSub:"升档路径：219 融合升 299",
+       cap:234, dLabel:"手机额度", prepayOpts:PRE(2700), tiers:[{plan:"299", discount:2700}],
+       gift:"（礼）存量299/399礼包：老融升两档或续约升1档至299及以上+随翼选30（FTTR+云电视基础版）+手机合约2700/3600", giftDate:"2026-10-30", giftShare:"299 / 399 档共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"},
+      {fit:"old", term:"36期", tag:"三送", who:"升两档至399（三送）", whoSub:"升档路径：299 融合升 399",
+       cap:309, dLabel:"手机额度", prepayOpts:PRE(3600), tiers:[{plan:"399", discount:3600}],
+       gift:"（礼）存量299/399礼包：老融升两档或续约升1档至299及以上+随翼选30（FTTR+云电视基础版）+手机合约2700/3600", giftDate:"2026-10-30", giftShare:"299 / 399 档共用", ref:"1、202610-融合36期终端5G新积分合约（ID 9315960）；2、202610-融合36期智慧终端5G新合约（ID 9315973，暂未上线）；方案编号 26HN100379"}
     ]
   },
   {
@@ -495,6 +551,7 @@ const searchClearEl = document.getElementById("searchClear");
 const searchResultsEl = document.getElementById("searchResults");
 const navLabelEl = document.getElementById("navLabel");
 const feeNoteEl = document.getElementById("feeNote");
+const warnNoteEl = document.getElementById("warnNote");
 
 function openDrawer(){ drawerEl.classList.add("open"); scrimEl.classList.add("show"); }
 function closeDrawer(){ drawerEl.classList.remove("open"); scrimEl.classList.remove("show"); }
@@ -601,9 +658,10 @@ function showHlToast(msg){
 }
 
 function rowHaystack(sec, r){
-  const parts=[sec.title, sec.desc, r.who||"", r.whoSub||"", r.term||"", r.tag||"", r.ref||"", r.note||"",
+  const parts=[sec.title, sec.desc, r.who||"", r.whoSub||"", r.term||"", r.tag||"", r.ref||"", r.note||"", r.gift||"",
     "终端优惠", r.quota===undefined?"":String(r.quota), "月费", r.fee===undefined?"无月费":String(r.fee)];
-  (r.tiers||[]).forEach(t=>parts.push(t.mode||`${t.plan}档`, String(t.pre), String(t.pay), t.back||""));
+  if(r.cap!=null||r.flat) parts.push("近三月消费", "手机额度", "补贴额度", "礼包", String(r.cap||""));
+  (r.tiers||[]).forEach(t=>parts.push(t.mode||`${t.plan}档`, String(t.pre||""), String(t.pay||""), t.back||"", String(t.discount||""), t.note||""));
   (r.modes||[]).forEach(m=>{ parts.push(m.k, m.pre, m.back, m.pay, "月返还", "月实缴"); if(m.red) parts.push("以79档为例"); });
   if(r.req) parts.push(r.req);
   if(r.opts){
@@ -633,7 +691,7 @@ function renderSearch(){
     ? `<div class="rlabel">全页找到 ${hits.length} 条 · 点击跳转到对应卡片</div>` +
       hits.map(h=>{
         const meta = h.r.tiers
-          ? h.r.tiers.map(t=>`${t.mode||t.plan} 实缴¥${t.pay}`).join(" / ")
+          ? h.r.tiers.map(t=>t.discount!=null?`${t.plan}档 额度¥${t.discount}`:`${t.mode} 实缴¥${t.pay}`).join(" / ")
           : h.r.opts
             ? h.r.opts.map(o=>o.level).join(" / ")
             : (h.r.modes||[]).map(m=>`${m.k} 实缴${m.pay}`).join(" / ");
@@ -725,6 +783,30 @@ function cardRow(row, sec, idx){
       <div class="opts">${opts}</div>
     </div>`;
   }
+  if(row.cap!=null || row.flat){
+    const fit = FIT[row.fit] || FIT.old;
+    const pills = [
+      `<span class="pill ${fit.cls}">${fit.label}</span>`,
+      row.term?`<span class="pill term">合约期 ${row.term}</span>`:"",
+      row.tag?`<span class="pill tag">${row.tag}</span>`:""
+    ].join("");
+    const tiers = row.tiers.map(t=>`
+      <div class="tier scn">
+        <div class="p">${t.plan}<small> 档${t.note?`（${t.note}）`:""}</small></div>
+        <div class="d">¥${t.discount} <small>${row.dLabel||"手机额度"}</small></div>
+      </div>`).join("");
+    const cond = (row.cap!=null?`<span class="c cap">近三月消费 ≤ <b>¥${row.cap}</b></span>`:"") +
+      (row.prepayOpts||[]).map(o=>`<span class="c">${o.k} <b>¥${o.v}</b></span>`).join("");
+    return `
+    <div class="card" id="${cardDomId(sec.id, idx)}">
+      <div class="card-pills">${pills}</div>
+      <div class="who${row.hlRed?" red":""}">${row.who}${row.whoSub?`<small>${row.whoSub}</small>`:""}</div>
+      <div class="tiers">${tiers}</div>
+      <div class="cond">${cond}</div>
+      ${row.gift?`<div class="gift${row.giftRed?" red":""}"><span class="gi">📦</span><div><div class="gt">${row.gift}</div><div class="gd">礼包生效 ${row.giftDate}${row.giftShare?` · ${row.giftShare}`:""}</div></div></div>`:""}
+      <div class="ref"><b>合约销售品：</b>${row.ref}</div>
+    </div>`;
+  }
   const fit = FIT[row.fit];
   const pills = [
     `<span class="pill ${fit.cls}">${fit.label}</span>`,
@@ -782,6 +864,13 @@ function render(){
   }else{
     feeNoteEl.hidden = true;
     feeNoteEl.innerHTML = "";
+  }
+  if(sec.warn){
+    warnNoteEl.hidden = false;
+    warnNoteEl.textContent = sec.warn;
+  }else{
+    warnNoteEl.hidden = true;
+    warnNoteEl.textContent = "";
   }
   let rows = sec.rows;
   if(sec.fit==="mixed" && activeFit!=="all") rows = rows.filter(r=>r.fit===activeFit);
