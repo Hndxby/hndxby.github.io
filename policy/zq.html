@@ -118,6 +118,14 @@
   .opt .bonus{font-size:12px;font-weight:700;color:var(--orange);background:var(--orange-l);border-radius:8px;padding:3px 10px;margin-left:8px;white-space:nowrap}
   .opt .om{flex:1 1 220px;min-width:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--sub)}
   .opt .om .lv{background:var(--primary-l);color:var(--primary-d);border-radius:8px;padding:3px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+  .opt .ip{background:var(--green-l);color:var(--green);border-radius:8px;padding:3px 10px;font-weight:700;font-size:12px;white-space:nowrap;margin-left:auto}
+  /* 档位较多的卡（如云专线 IPRAN 22 档）收紧行高 */
+  .opts.dense .opt{padding:8px 12px}
+  .opts.dense .opt .fee{font-size:19px}
+  /* 星辰智能体订阅档位：档位名与权益标签 */
+  .opt .plan{font-size:14px;font-weight:800;color:var(--text);margin-right:2px}
+  .opt .om .lv2{background:#f1f3f5;color:var(--sub)}
+  .opt .om .lv3{background:var(--purple-l);color:var(--purple)}
 
   /* 价格墙（各档包含内容相同时用） */
   .pwall{display:flex;gap:10px;flex-wrap:wrap}
@@ -208,7 +216,7 @@
     <div class="results" id="searchResults"></div>
     <div class="side-label" id="navLabel">政策分类</div>
     <nav class="nav" id="sideNav"></nav>
-    <div class="side-foot">月费单位为元/月 · 商务专线上下行速率分开标注 · 互联网专线上下行速率对等 · 各档速率与权益金以卡片标注为准 · 酒店完美联盟套餐按包年计费</div>
+    <div class="side-foot">月费单位为元/月 · 商务专线上下行速率分开标注 · 互联网专线上下行速率对等 · 各档速率与权益金以卡片标注为准 · 酒店完美联盟套餐按包年计费 · 云专线按接入方式与带宽档位计费 · 星辰智能体按订阅档位计费</div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -236,6 +244,8 @@
           <span class="pill tag">商务专线</span>
           <span class="pill tag">互联网专线</span>
           <span class="pill tag">酒店完美联盟套餐</span>
+          <span class="pill tag">云专线</span>
+          <span class="pill tag">星辰超级智能体</span>
           <span class="pill old">权益金</span>
           <span class="pill term">按月费档位计费</span>
           <span class="pill term">单位：元/月</span>
@@ -245,10 +255,13 @@
           <li><b>极致融合商务专线：</b>包月资费 399 / 599 / 799 / 999 元四档；399 档下行速率为 1000Mbps，其余档位下行速率均为 2000Mbps。</li>
           <li><b>合约版商务专线主套餐系列：</b>包月资费 399 / 599 / 799 / 999 元四档；399 档下行速率为 1000Mbps，其余档位下行速率均为 2000Mbps。</li>
           <li><b>酒店行业互联网专线：</b>包月资费 190-1400 元五档，上下行速率对等（同速率），即上传与下载带宽一致。</li>
+          <li><b>云专线：</b>面向政企客户的云资源池接入专线，按接入方式分为 PON 接入（10M-300M，6 档）与 IPRAN 接入（2M-5G，22 档），按带宽档位包月计费。</li>
+          <li><b>装机费：</b>云专线新装按每条线路收取装机费 100 元一次，为一次性收费。</li>
+          <li><b>星辰超级智能体（TeleAgent）：</b>个人版订阅分为首月尝鲜与连续包年三档（基础 / 标准 / 高级）；「活动价」为当前活动期价格，「原价」为标准定价，「续费」为活动期结束后的续费价格；每月基础积分为按月发放的可用积分，一次性赠分为开通时额外赠送，并发任务为可同时运行的智能体任务数上限。</li>
           <li><b>权益金：</b>与档位月费对应列示的权益金额；商务专线各档均对应有权益金，酒店行业互联网专线不涉及权益金；使用规则见各分区卡片下方说明。</li>
           <li><b>档位构成：</b>月费后括号（如 399+200）为该档月费的构成金额，合计即对应月费。</li>
           <li><b>终端优惠：</b>对应产品线可享受的终端优惠金额，以卡片标注为准。</li>
-          <li><b>资费口径：</b>商务专线与互联网专线为包月资费（元/月）；酒店完美联盟套餐为包年资费（元/年），各档包含内容相同。</li>
+          <li><b>资费口径：</b>商务专线、云专线与互联网专线为包月资费（元/月）；酒店完美联盟套餐为包年资费（元/年），各档包含内容相同；星辰超级智能体为订阅制资费（首月尝鲜按月、其余按连续包年）。</li>
           <li><b>云电脑业务：</b>公众版云电脑含基础版 / 标准版 / 精英版三档必选功能包，标准资费分别为 60 / 93 / 158 元/月；搭配可选优惠包后，用户最终交费 10-70 元/月；另可选 100G 硬盘促销包 10 元/月。</li>
           <li><b>速率口径：</b>带宽单位为 Mbps；各档速率以卡片标注为准，实际开通速率以办理页面为准。</li>
           <li><b>内容来源：</b>本页为个人收集、整理的资料，如与官方内容不符，请以官方为准。</li>
@@ -277,6 +290,7 @@ const SECTIONS = [
     note:"该权益金可用于标准商品购买，权益金不兑现、不找零、不参与其它活动；标准商品包括：智能组网、云电脑、安全网关、安全猫、天翼云眼、挂机短信、来电名片。",
     rows:[{
       kind:"tariff", productName:"商务专线",
+      net:"动态IP",
       cardSub:"包月资费 · 399 档下行 1000Mbps · 其余档位下行 2000Mbps",
       tiers:[
         {price:399, bonus:120, up:"100Mbps", down:"1000Mbps"},
@@ -294,6 +308,7 @@ const SECTIONS = [
     note:"该权益金可用于标准商品购买，权益金不兑现、不找零、不参与其它活动；标准商品包括：政企版云电脑、天翼云眼、专线提速业务、FTTR-B。",
     rows:[{
       kind:"tariff", productName:"商务专线",
+      net:"动态IP",
       cardSub:"包月资费 · 399 档下行 1000Mbps · 其余档位下行 2000Mbps",
       quota:3600,
       tiers:[
@@ -337,6 +352,53 @@ const SECTIONS = [
     }]
   },
   {
+    id:"yun-line", group:"yun", icon:"☁️", title:"云专线",
+    sub:"300-300000 元/月 · 28 档 · PON / IPRAN 接入",
+    desc:"云专线按接入方式分为 PON 接入与 IPRAN 接入两类，按带宽档位包月计费：PON 接入 6 档，10M 300 元/月起；IPRAN 接入 22 档，2M 300 元/月起，带宽最高至 5G、月费 300000 元。新装另按每条线路收取装机费 100 元（一次性）。",
+    fitTip:"本类为政企云专线包月资费，按接入方式与带宽档位计费，新装另收装机费 100 元/条。",
+    noteTitle:"其它收费说明",
+    note:"新装按每条线路收取装机费 100 元一次。",
+    rows:[{
+      kind:"tariff", productName:"云专线 · PON 接入", cardTitle:"云专线 · PON 接入",
+      cardSub:"包月资费 · 10M 300 元/月起，共 6 档",
+      tiers:[
+        {price:300, sym:"接入速率 10M"},
+        {price:600, sym:"接入速率 20M"},
+        {price:1000, sym:"接入速率 50M"},
+        {price:1500, sym:"接入速率 100M"},
+        {price:3000, sym:"接入速率 200M"},
+        {price:4500, sym:"接入速率 300M"}
+      ]
+    },{
+      kind:"tariff", productName:"云专线 · IPRAN 接入", cardTitle:"云专线 · IPRAN 接入",
+      cardSub:"包月资费 · 2M 300 元/月起，共 22 档",
+      tiers:[
+        {price:300, sym:"接入速率 2M"},
+        {price:1500, sym:"接入速率 10M"},
+        {price:3000, sym:"接入速率 20M"},
+        {price:4500, sym:"接入速率 30M"},
+        {price:6000, sym:"接入速率 40M"},
+        {price:7000, sym:"接入速率 50M"},
+        {price:8000, sym:"接入速率 60M"},
+        {price:9000, sym:"接入速率 70M"},
+        {price:10000, sym:"接入速率 80M"},
+        {price:11000, sym:"接入速率 90M"},
+        {price:12000, sym:"接入速率 100M"},
+        {price:24000, sym:"接入速率 200M"},
+        {price:32000, sym:"接入速率 300M"},
+        {price:40000, sym:"接入速率 400M"},
+        {price:45000, sym:"接入速率 500M"},
+        {price:50000, sym:"接入速率 600M"},
+        {price:55000, sym:"接入速率 700M"},
+        {price:60000, sym:"接入速率 800M"},
+        {price:65000, sym:"接入速率 900M"},
+        {price:70000, sym:"接入速率 1G"},
+        {price:130000, sym:"接入速率 2G"},
+        {price:300000, sym:"接入速率 5G"}
+      ]
+    }]
+  },
+  {
     id:"cloud-pc", group:"cloud", icon:"💻", title:"云电脑业务",
     sub:"公众版 · 3 档功能包 · 最终 10-70 元/月",
     desc:"公众版云电脑按功能包分为基础版、标准版、精英版三档（必选），每档可搭配不同优惠包，叠加后用户最终交费 10-70 元/月；另可选 100G 容量硬盘促销包，每月在套餐费基础上加收 10 元。",
@@ -365,6 +427,22 @@ const SECTIONS = [
       kind:"addon", productName:"可选加装",
       addon:{name:"公众版云电脑硬盘促销包(100G)", pid:"9105517", price:10, unit:"月"}
     }]
+  },
+  {
+    id:"teleagent", group:"agent", icon:"🤖", title:"星辰超级智能体（TeleAgent）",
+    sub:"9.9 元起 · 个人版 4 档 · 订阅制",
+    desc:"星辰超级智能体（TeleAgent）个人版分为首月尝鲜与连续包年三档：活动价 9.9 元（首月）与 199 / 399 / 799 元每年，原价 49 元/月及 588 / 1188 / 2388 元每年；续费价次月起 34 元/月、次年起 329 / 665 / 1337 元每年；各档每月基础积分 1,500 / 1,500 / 3,500 / 8,000，一次性赠分 +500 / +500 / +2,500 / +6,000，并发任务 5 / 5 / 7 / 10 个。",
+    fitTip:"本类为星辰超级智能体个人版订阅资费，活动价、续费价、积分与并发任务以卡片标注为准。",
+    rows:[{
+      kind:"tariff", productName:"星辰超级智能体 · 个人版", cardTitle:"星辰超级智能体 · 个人版",
+      cardSub:"首月尝鲜 / 连续包年 · 活动价、续费价、积分权益与并发任务逐档列示",
+      tiers:[
+        {plan:"首月尝鲜", price:9.9, unit:"首月", orig:"49元/月", renew:"次月起 34元/月", points:"1,500", gift:"+500", tasks:"5个"},
+        {plan:"个人基础版 · 连续包年", price:199, unit:"年", orig:"588元/年", renew:"次年起 329元/年", points:"1,500", gift:"+500", tasks:"5个"},
+        {plan:"个人标准版 · 连续包年", price:399, unit:"年", orig:"1188元/年", renew:"次年起 665元/年", points:"3,500", gift:"+2,500", tasks:"7个"},
+        {plan:"个人高级版 · 连续包年", price:799, unit:"年", orig:"2388元/年", renew:"次年起 1337元/年", points:"8,000", gift:"+6,000", tasks:"10个"}
+      ]
+    }]
   }
 ];
 
@@ -372,7 +450,9 @@ const GROUPS = [
   {id:"all", label:"全部"},
   {id:"biz", label:"商务专线"},
   {id:"hotel", label:"酒店专线"},
-  {id:"cloud", label:"云电脑"}
+  {id:"yun", label:"云专线"},
+  {id:"cloud", label:"云电脑"},
+  {id:"agent", label:"星辰智能体"}
 ];
 
 let activeSec = SECTIONS[0].id;
@@ -506,11 +586,18 @@ function rowHaystack(sec, r){
     if(r.unit==="年") parts.push("包年", "元/年", "年费"); else parts.push("包月", "元/月");
     if(r.tiers.some(t=>t.bonus!==undefined)) parts.push("权益金", "权益");
     if(r.quota!==undefined) parts.push("终端优惠", `¥${r.quota}`, String(r.quota));
+    if(r.net) parts.push(r.net, "动态IP", "IP");
     r.tiers.forEach(t=>{
       parts.push(String(t.price), `¥${t.price}`, `${t.price}元/月`, t.up||"", t.down||"", t.sym||"",
         "上行", "下行", "上下行速率", "Mbps", "元/月");
       if(t.bonus!==undefined) parts.push(String(t.bonus), `权益金¥${t.bonus}`);
       if(t.compose) parts.push(t.compose, `（${t.compose}）`, "构成");
+      if(t.plan) parts.push(t.plan, "星辰", "TeleAgent", "智能体", "订阅");
+      if(t.orig) parts.push(t.orig, "原价");
+      if(t.renew) parts.push(t.renew, "续费");
+      if(t.points!==undefined) parts.push(String(t.points), "基础积分");
+      if(t.gift) parts.push(t.gift, "一次性赠分", "赠分");
+      if(t.tasks) parts.push(t.tasks, "并发任务");
     });
   }
   if(r.kind==="cloudpc"){
@@ -653,11 +740,13 @@ function cardRow(row, sec, idx){
   }
   const tiers = row.tiers.map(t=>`
     <div class="opt">
-      <div class="on"><span class="fee">¥${t.price}</span><span class="fee-unit">/${unit}</span>${t.compose?`<span class="compose">（${t.compose}）</span>`:""}${t.bonus!==undefined?`<span class="bonus">权益金 ¥${t.bonus}</span>`:""}</div>
+      <div class="on">${t.plan?`<span class="plan">${t.plan}</span>`:""}<span class="fee">¥${t.price}</span><span class="fee-unit">/${t.unit||unit}</span>${t.compose?`<span class="compose">（${t.compose}）</span>`:""}${t.bonus!==undefined?`<span class="bonus">权益金 ¥${t.bonus}</span>`:""}</div>
       <div class="om">${t.sym
         ? `<span class="lv">${t.sym}</span>`
-        : `<span class="lv">上行 ${t.up}</span><span class="lv">下行 ${t.down}</span>`}
-      </div>
+        : t.up!==undefined
+        ? `<span class="lv">上行 ${t.up}</span><span class="lv">下行 ${t.down}</span>`
+        : ""}${t.orig?`<span class="lv lv2">原价 ${t.orig}</span>`:""}${t.renew?`<span class="lv lv2">续费 ${t.renew}</span>`:""}${t.points!==undefined?`<span class="lv lv3">基础积分 ${t.points}/月</span>`:""}${t.gift?`<span class="lv lv3">一次性赠分 ${t.gift}</span>`:""}${t.tasks?`<span class="lv lv3">并发任务 ${t.tasks}</span>`:""}
+      </div>${row.net?`<span class="ip">${row.net}</span>`:""}
     </div>`).join("");
   return `
   <div class="card" id="${cardDomId(sec.id, idx)}">
@@ -666,8 +755,8 @@ function cardRow(row, sec, idx){
       <span class="pill term">${row.tiers.length} 个档位</span>
       ${row.quota!==undefined?`<span class="pill both">终端优惠 ¥${row.quota}</span>`:""}
     </div>
-    <div class="who">${sec.title}<small>${row.cardSub}</small></div>
-    <div class="opts">${tiers}</div>
+    <div class="who">${row.cardTitle||sec.title}<small>${row.cardSub}</small></div>
+    <div class="opts${row.tiers.length>14?" dense":""}">${tiers}</div>
   </div>`;
 }
 
